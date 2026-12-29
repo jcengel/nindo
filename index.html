@@ -1273,9 +1273,19 @@
     }
   }
   .genin.rolagem-interna,.fase-btn.rolagem-interna{ justify-content:flex-start; }
-  /* título fora do ajuste JS (tamanho em vw já cabe) e nuvens do
-     cenário afastadas do título no retrato, onde o corte do SVG
-     (slice) as jogava bem atrás do nome do jogo */
+  /* banner do título NUNCA rola: sem rolagem interna nem barra
+     visível no título/subtítulo do menu. Se o texto não couber
+     na largura, o ajuste JS encolhe padding/fonte ou quebra a
+     linha — o banner inteiro fica visível de uma vez, sem corte.
+     max-width/min-width fazem o excesso horizontal ser medível
+     (a pílula do subtítulo não estoura a tela em silêncio). */
+  .titulo-bloco{ overflow:visible; }
+  .titulo-bloco > *{ min-width:0; max-width:100%; }
+  .titulo-jogo,.subtitulo{ overflow:visible; scrollbar-width:none; }
+  .titulo-jogo.rolagem-interna,.subtitulo.rolagem-interna{ overflow:visible !important; }
+  .titulo-jogo::-webkit-scrollbar,.subtitulo::-webkit-scrollbar{ display:none; width:0; height:0; }
+  /* nuvens do cenário afastadas do título no retrato, onde o
+     corte do SVG (slice) as jogava bem atrás do nome do jogo */
   @media (max-aspect-ratio:3/4){
     .cenario .nuvens{ transform:translateY(-118px); }
   }
@@ -4984,7 +4994,19 @@ function ajustarElemento(el){
   for(j = 0; j < textos.length; j++) textos[j].style.fontSize = '';
   var arte = el.querySelector ? el.querySelector('svg') : null;
   if(arte){ arte.style.width = ''; arte.style.maxHeight = ''; }
-  if(!transborda(el)) return;
+  /* banner do título (título + subtítulo do menu) nunca ganha
+     rolagem interna: o transbordo vertical da fonte display é
+     só pintura do glifo (overflow visível, nada cortado), então
+     só o excesso horizontal conta — e ele se resolve encolhendo
+     padding/fonte ou quebrando a linha, sem barra nenhuma */
+  var bannerTitulo = !!(el.classList && (el.classList.contains('titulo-jogo')
+    || el.classList.contains('subtitulo')));
+  function transbordaAlvo(){
+    return bannerTitulo
+      ? el.scrollWidth > el.clientWidth + 1
+      : transborda(el);
+  }
+  if(!transbordaAlvo()) return;
 
   var estilo = window.getComputedStyle ? window.getComputedStyle(el) : null;
   var padAtual = estilo ? parseFloat(estilo.paddingLeft) || 0 : 0;
@@ -4994,7 +5016,7 @@ function ajustarElemento(el){
       || el.classList.contains('resultado-titulo')) ? 16
     : el.classList && el.classList.contains('botao-grande') ? 14 : 10;
 
-  for(var passo = 0; passo < 16 && transborda(el); passo++){
+  for(var passo = 0; passo < 16 && transbordaAlvo(); passo++){
     /* 1) padding dinâmico: tira metade do excesso horizontal de cada lado */
     var excessoX = el.scrollWidth - el.clientWidth;
     if(excessoX > 1 && padAtual > 4){
@@ -5026,14 +5048,15 @@ function ajustarElemento(el){
     }
     if(reduziu) continue;
     /* 4) último recurso: quebrar linha / rolar por dentro, nunca
-       cortar nem ocultar texto (a passiva fica sempre visível) */
+       cortar nem ocultar texto (a passiva fica sempre visível);
+       no banner do título, só a quebra de linha — rolagem, nunca */
     if(el.classList && !el.classList.contains('quebra-linha')){
       el.classList.add('quebra-linha');
       continue;
     }
     break;
   }
-  if(transborda(el) && el.classList) el.classList.add('rolagem-interna');
+  if(!bannerTitulo && transborda(el) && el.classList) el.classList.add('rolagem-interna');
 }
 var timerAjusteTexto = null;
 window.addEventListener('resize', function(){
