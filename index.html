@@ -120,8 +120,7 @@
   .cenario .vila{ transition:opacity .5s ease; }
   #app{
     position:relative; z-index:1; height:100vh; height:100dvh; max-width:980px; margin:0 auto;
-    padding:8px 10px;
-    padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    padding:calc(8px + env(safe-area-inset-top,0px)) max(10px, env(safe-area-inset-right,0px)) calc(8px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))) max(10px, env(safe-area-inset-left,0px));
     display:flex; flex-direction:column;
   }
   .display{
@@ -545,7 +544,7 @@
 
   /* ---------- Telas maiores (tablet / notebook) ---------- */
   @media (min-width:700px){
-    #app{ padding:14px 18px calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #app{ padding:calc(14px + env(safe-area-inset-top,0px)) max(18px, env(safe-area-inset-right,0px)) calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))) max(18px, env(safe-area-inset-left,0px)); }
     .hud{ grid-template-columns:repeat(6,minmax(0,1fr)); }
     .cartas{ grid-template-columns:repeat(4,minmax(0,1fr)); }
     .carta .icone svg{ max-height:110px; }
@@ -572,7 +571,7 @@
   }
   /* ---------- Celular deitado (altura curta) ---------- */
   @media (max-height:520px) and (min-width:480px){
-    #app{ padding:6px 8px calc(6px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #app{ padding:calc(6px + env(safe-area-inset-top,0px)) max(8px, env(safe-area-inset-right,0px)) calc(6px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))) max(8px, env(safe-area-inset-left,0px)); }
     .tela-jogo{
       height:100%; margin:0;
       grid-template-columns:168px minmax(0,1fr);
@@ -920,7 +919,7 @@
      Fontes escalam com a altura (vh) sem cair abaixo do legível.
      ============================================================ */
   @media (max-height:520px) and (min-width:480px){
-    #app{ padding:6px 10px calc(6px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #app{ padding:calc(6px + env(safe-area-inset-top,0px)) max(10px, env(safe-area-inset-right,0px)) calc(6px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))) max(10px, env(safe-area-inset-left,0px)); }
 
     /* ----- menu deitado: dois blocos -----
        esquerda = mosaico de personagens (2x2, altura toda);
@@ -1196,13 +1195,8 @@
 
   /* switch de idioma no topo do menu inicial */
   .idioma-linha{
-    grid-area:idioma; display:flex; align-items:center; justify-content:flex-end;
-    gap:8px; min-width:0; min-height:44px;
-  }
-  .idioma-rotulo{
-    font-weight:900; font-size:12.5px; color:var(--marinho);
-    background:rgba(255,246,223,.97); border:1px solid var(--marinho); border-radius:999px;
-    padding:3px 11px; box-shadow:0 2px 0 rgba(14,26,56,.55); line-height:1.3; white-space:nowrap;
+    grid-area:idioma; display:flex; align-items:center; justify-content:space-between;
+    gap:8px; width:100%; min-width:0; min-height:44px; position:relative; z-index:2;
   }
   .idioma-switch{
     display:flex; flex:none; background:var(--creme); border:1.5px solid var(--marinho);
@@ -1213,6 +1207,34 @@
     font-weight:900; font-size:14px; color:var(--marinho); padding:4px 10px; line-height:1;
   }
   .idioma-opcao.ativa{ background:var(--marinho); color:var(--creme); }
+  /* feedback (Google Forms): bem visível na linha do topo do menu
+     (esquerda; à direita só o switch PT|EN, sem texto de idioma) e
+     na tela de resultado; laranja para destacar do céu, das nuvens
+     e das fases escuras. Abre em nova aba, alvo de toque >= 44px. */
+  .botao-feedback{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px; flex:none;
+    min-height:44px; padding:8px 16px; white-space:nowrap;
+    background:linear-gradient(180deg,var(--laranja2),var(--laranja));
+    border:2px solid var(--marinho); border-radius:999px;
+    box-shadow:0 3px 0 rgba(14,26,56,.55); font-weight:900; font-size:14.5px;
+    color:#fff; text-decoration:none; line-height:1.2;
+    text-shadow:0 1px 0 rgba(14,26,56,.35);
+  }
+  .botao-feedback:focus-visible{ outline:2px solid var(--marinho); outline-offset:2px; }
+  .tela-resultado .botao-feedback{ align-self:center; }
+  @media (max-width:380px){
+    /* celular estreito: feedback + switch cabem sem corte nem sobreposicao */
+    .botao-feedback{ font-size:13.5px; padding:7px 13px; }
+  }
+  @media (max-height:520px) and (min-width:480px){
+    .botao-feedback{ font-size:13.5px; padding:6px 14px; }
+    /* resultado deitado: linha propria p/ feedback na coluna direita */
+    .tela-resultado{
+      grid-template-rows:minmax(0,1fr) auto auto auto;
+      grid-template-areas:"painel botoes" "painel feedback" "painel audio" "painel credito";
+    }
+    .tela-resultado .botao-feedback{ grid-area:feedback; justify-self:center; }
+  }
 
   /* grade do menu com a linha do idioma no topo (todas as telas) */
   .tela-inicial{
@@ -1253,7 +1275,6 @@
       grid-template-areas:"idioma idioma" "titulo titulo" "genins save" "genins fases" "genins acoes";
     }
     .idioma-linha{ min-height:44px; }
-    .idioma-rotulo{ font-size:11.5px; padding:2px 9px; }
     .resultado-painel{ overflow-y:auto; }
   }
   /* correções da auditoria: título com respiro próprio e badge do
@@ -2901,7 +2922,6 @@ var IDIOMAS = [
 var IDIOMA = 'pt';
 var TEXTOS = { pt: {
  "titulo.jornada": "Jornada Ninja",
- "idioma.rotulo": "Idioma",
  "idioma.aria": "Idioma / Language",
  "menu.subtituloPrefixo": "Missão solo · ",
  "menu.fase": "Fase {n}",
@@ -2939,6 +2959,8 @@ var TEXTOS = { pt: {
  "menu.ajuda": "? Ajuda",
  "menu.ajudaAria": "Como jogar: regras completas",
  "menu.conquistasAria": "Conquistas: {o} de {t} obtidas. Abrir página de conquistas",
+ "feedback.botao": "✉ Feedback",
+ "feedback.aria": "Enviar feedback: abrir o formulário de feedback em nova aba",
  "genin.bloqueado": "🔒 Bloqueado",
  "genin.bloqueadoAria": "Personagem bloqueado. Derrote o Guardião na Fase 6 para desbloquear.",
  "genin.desbloquear": "Derrote o Guardião (Fase 6) para desbloquear",
@@ -3207,7 +3229,6 @@ var TEXTOS = { pt: {
  "log.sinalZona": " ⚓ Sinal lido: {descricao} entra na nova zona."
 }, en: {
  "titulo.jornada": "Ninja Journey",
- "idioma.rotulo": "Language",
  "idioma.aria": "Language / Idioma",
  "menu.subtituloPrefixo": "Solo mission · ",
  "menu.fase": "Phase {n}",
@@ -3245,6 +3266,8 @@ var TEXTOS = { pt: {
  "menu.ajuda": "? Help",
  "menu.ajudaAria": "How to play: full rules",
  "menu.conquistasAria": "Achievements: {o} of {t} earned. Open the achievements page",
+ "feedback.botao": "✉ Feedback",
+ "feedback.aria": "Send feedback: open the feedback form in a new tab",
  "genin.bloqueado": "🔒 Locked",
  "genin.bloqueadoAria": "Locked character. Defeat the Guardian in Phase 6 to unlock.",
  "genin.desbloquear": "Defeat the Guardian (Phase 6) to unlock",
@@ -4923,12 +4946,17 @@ function botoesAudio(compacto){
   return '<button type="button" class="botao-audio' + (ui.musicaLigada ? ' ligado' : '') + '" data-acao="alternar-musica" aria-pressed="' + ui.musicaLigada + '" aria-label="' + esc(t('audio.musicaAria', { estado:t(ui.musicaLigada ? 'audio.ligada' : 'audio.desligada'), acao:t(ui.musicaLigada ? 'audio.desligar' : 'audio.ligar') })) + '">' + rotuloMusica + '</button>'
     + '<button type="button" class="botao-audio' + (ui.efeitosLigados ? ' ligado' : '') + '" data-acao="alternar-efeitos" aria-pressed="' + ui.efeitosLigados + '" aria-label="' + esc(t('audio.efeitosAria', { estado:t(ui.efeitosLigados ? 'audio.ligados' : 'audio.desligados'), acao:t(ui.efeitosLigados ? 'audio.desligar' : 'audio.ligar') })) + '">' + rotuloEfeitos + '</button>';
 }
+var URL_FEEDBACK = 'https://docs.google.com/forms/d/e/1FAIpQLSc3LKMTqyIdgcgZvhaPMTtrS2VE-SJAI3Aj3GE8QpFD7U58BQ/viewform';
+function botaoFeedback(){
+  return '<a class="botao-feedback" href="' + URL_FEEDBACK + '" target="_blank" rel="noopener"'
+    + ' aria-label="' + esc(t('feedback.aria')) + '">' + esc(t('feedback.botao')) + '</a>';
+}
 function switchIdioma(){
   var opcoes = IDIOMAS.map(function(idioma){
     var ativa = idiomaAtual() === idioma.id;
     return '<button type="button" class="idioma-opcao' + (ativa ? ' ativa' : '') + '" data-acao="idioma" data-idioma="' + idioma.id + '" aria-pressed="' + ativa + '" aria-label="' + esc(idioma.nome) + '">' + idioma.rotulo + '</button>';
   }).join('');
-  return '<div class="idioma-linha"><span class="idioma-rotulo">' + esc(t('idioma.rotulo')) + '</span>'
+  return '<div class="idioma-linha">' + botaoFeedback()
     + '<div class="idioma-switch" role="group" aria-label="' + esc(t('idioma.aria')) + '">' + opcoes + '</div></div>';
 }
 function alternarClasse(nome, ativa){
@@ -4968,8 +4996,8 @@ function ajustarTextos(){
 function ajustarTextosInterno(){
   if(!app.querySelectorAll) return;
   var seletores = '.genin, .fase-btn, .carta, .botao-acao, .botao-grande,'
-    + ' .botao-util, .botao-audio, .botao-ajuda-menu, .botao-continuar,'
-    + ' .etiqueta, .subtitulo, .escolha-rotulo, .secao-dica, .idioma-rotulo,'
+    + ' .botao-util, .botao-audio, .botao-ajuda-menu, .botao-continuar, .botao-feedback,'
+    + ' .etiqueta, .subtitulo, .escolha-rotulo, .secao-dica,'
     + ' .save-banner, .chip, .conquista, .titulo-jogo, .conquistas-titulo,'
     + ' .cabecalho .missao, .resultado-titulo, .pontuacao';
   var alvos = app.querySelectorAll(seletores);
@@ -5540,6 +5568,7 @@ function telaResultado(){
     +   '<button type="button" class="botao-grande" data-acao="jogar-novamente">' + esc(t('resultado.jogarNovamente')) + '</button>'
     +   '<button type="button" class="botao-acao secundario" data-acao="trocar-genin">' + esc(t('resultado.trocarGenin')) + '</button>'
     + '</div>'
+    + botaoFeedback()
     + '<div class="audio-controles">' + botoesAudio(false) + '</div>'
     + assinaturaSVG()
     + '</section>';
