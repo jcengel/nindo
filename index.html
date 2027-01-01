@@ -1315,6 +1315,274 @@
     *{ transition:none !important; animation:none !important; }
     .carta.selecionada{ transform:none; }
   }
+
+  /* ============================================================
+     REFINAMENTO VISUAL — um só sistema de arte em todo o jogo.
+     Direção única: céu azul, laranja, marinho e creme; tinta de
+     pincel (contorno marinho), cel shading simples, formas
+     arredondadas, mesmo raio de borda, mesma sombra em camadas
+     e mesma tipografia em menu, cartas, HUD, ajuda, conquistas
+     e resultado. Tokens de personagem são medalhões redondos
+     com o mesmo enquadramento; cartas têm moldura dupla, painel
+     de arte e verso próprio; movimento curto e suave, sempre
+     desligado em prefers-reduced-motion (regra acima).
+     ============================================================ */
+  :root{
+    --raio:14px; --raio-pequeno:11px;
+    --sombra:0 3px 0 rgba(14,26,56,.45), 0 10px 18px rgba(14,26,56,.16);
+    --sombra-leve:0 2px 0 rgba(14,26,56,.45), 0 5px 10px rgba(14,26,56,.13);
+    --brilho-interno:inset 0 1px 0 rgba(255,255,255,.75);
+  }
+  .painel,.genin,.fase-btn,.carta,.conquista,.save-banner,.sem-js{
+    border-radius:var(--raio); box-shadow:var(--sombra), var(--brilho-interno);
+  }
+  .painel{ background:linear-gradient(180deg,var(--papel),var(--creme)); }
+  button, .botao-feedback, .idioma-opcao{
+    transition:transform .16s ease, box-shadow .16s ease, background-color .16s ease, outline-color .16s ease;
+  }
+  @media (hover:hover){
+    .genin:not(:disabled):hover,.fase-btn:not(:disabled):hover,.carta:hover{
+      transform:translateY(-2px);
+      box-shadow:0 5px 0 rgba(14,26,56,.45), 0 14px 22px rgba(14,26,56,.20), var(--brilho-interno);
+    }
+    .botao-grande:hover,.botao-acao:hover:not(:disabled),.botao-feedback:hover,
+    .botao-continuar:hover,.botao-trofeu:hover{
+      transform:translateY(-1px);
+      box-shadow:0 4px 0 rgba(14,26,56,.5), 0 10px 16px rgba(14,26,56,.22);
+    }
+    .botao-audio:hover,.botao-util:hover:not(:disabled),.botao-cabecalho:hover,
+    .botao-ajuda-menu:hover{ transform:translateY(-1px); }
+  }
+  .genin:active:not(:disabled),.fase-btn:active:not(:disabled),
+  .botao-audio:active,.botao-util:active:not(:disabled),
+  .botao-cabecalho:active,.botao-ajuda-menu:active,.botao-trofeu:active{
+    transform:translateY(2px); box-shadow:0 1px 0 rgba(14,26,56,.5);
+  }
+  .carta:active{ transform:translateY(1px) scale(.995); }
+  .carta.selecionada{ transform:translateY(-4px); }
+  .carta.selecionada:active{ transform:translateY(-2px); }
+
+  /* ----- tokens de personagem: medalhão grande, mesmo quadro ----- */
+  .genin{
+    display:grid; grid-template-columns:auto minmax(0,1fr);
+    grid-template-areas:"token nome" "token passiva" "selo selo";
+    align-content:center; column-gap:11px; row-gap:2px;
+    text-align:left; padding:10px 12px;
+    background:linear-gradient(180deg,var(--papel),#fff3da);
+  }
+  .genin svg.token{ grid-area:token; align-self:center; }
+  .genin .nome{ grid-area:nome; align-self:end; }
+  .genin .passiva{ grid-area:passiva; align-self:start; }
+  .genin .marcado{ grid-area:selo; position:static; justify-self:end; margin-top:2px; }
+  .genin .selo-novo{ grid-area:selo; position:static; justify-self:start; margin-top:2px; }
+  .genin.escolhido{ background:linear-gradient(180deg,#ffe9c9,#ffd9a8); }
+  .genin svg.token{
+    width:clamp(84px,15vw,102px); height:auto; max-height:none; flex:none;
+    filter:drop-shadow(0 4px 5px rgba(14,26,56,.28));
+    transition:transform .22s ease;
+  }
+  .genin.escolhido svg.token{ animation:token-respira 2.6s ease-in-out infinite; }
+  @media (hover:hover){ .genin:not(:disabled):hover svg.token{ transform:scale(1.045) rotate(-1deg); } }
+  @keyframes token-respira{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-3px); } }
+  .tela-inicial.tem-save .genin svg.token{ width:clamp(68px,12vw,84px); }
+  .token-mini{ flex:none; display:inline-flex; line-height:0; }
+  .token-mini svg.token{ width:38px; height:38px; filter:drop-shadow(0 2px 3px rgba(14,26,56,.3)); }
+  .save-banner .token-mini svg.token{ width:44px; height:44px; }
+  .resultado-painel .icone-fim{ position:relative; display:inline-block; line-height:0; }
+  .resultado-painel .token-resultado svg.token{
+    width:clamp(92px,17vh,124px); height:auto;
+    filter:drop-shadow(0 6px 8px rgba(14,26,56,.30));
+  }
+  .resultado-painel .selo-fase{
+    position:absolute; right:-20px; bottom:-4px; width:46px; height:46px;
+    background:var(--creme); border:1.5px solid var(--marinho); border-radius:50%;
+    box-shadow:var(--sombra-leve); display:flex; align-items:center; justify-content:center;
+  }
+  .resultado-painel .selo-fase svg{ width:38px; height:38px; }
+  @media (max-width:699px) and (min-height:521px){
+    .genin{ column-gap:8px; padding:5px 9px; row-gap:1px; }
+    .genin svg.token{ width:56px; }
+    .genin .nome{ font-size:13.5px; }
+    .genin .passiva{ line-height:1.25; }
+    .genin .marcado,.genin .selo-novo{ font-size:9px; padding:0 8px; line-height:1.5; margin-top:1px; }
+    .tela-inicial.tem-save .genin svg.token{ width:50px; }
+    .genin.rolagem-interna{ align-content:start; }
+    .token-mini svg.token{ width:32px; height:32px; }
+    .save-banner .token-mini svg.token{ width:38px; height:38px; }
+  }
+  @media (max-height:700px) and (max-width:699px) and (min-height:521px){
+    .genin svg.token{ width:52px; }
+    .tela-inicial.tem-save .genin svg.token{ width:46px; }
+  }
+  @media (max-height:520px) and (min-width:480px){
+    .genin{
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; padding:6px 5px; gap:1px;
+    }
+    .genin .marcado{ position:absolute; top:3px; right:3px; margin:0; }
+    .genin .selo-novo{ position:absolute; top:3px; left:3px; margin:0; }
+    .genin svg.token{ width:clamp(46px,13.5vh,64px); }
+    .tela-inicial.tem-save .genin svg.token{ width:clamp(40px,12vh,54px); }
+    .save-banner .token-mini svg.token{ width:34px; height:34px; }
+    .resultado-painel .token-resultado svg.token{ width:clamp(58px,15vh,78px); }
+    .resultado-painel .selo-fase{ width:36px; height:36px; right:-14px; }
+    .resultado-painel .selo-fase svg{ width:29px; height:29px; }
+  }
+  @media (min-height:381px) and (max-height:520px) and (min-width:480px){
+    .genin svg.token{ width:clamp(54px,15.5vh,74px); }
+  }
+
+  /* ----- cartas: moldura dupla, painel de arte, hierarquia ----- */
+  .carta{
+    border-width:2px; padding:7px; gap:3px; isolation:isolate;
+  }
+  .carta::before{
+    content:""; position:absolute; inset:4px; border-radius:10px;
+    border:1.5px solid rgba(22,38,77,.55); pointer-events:none; z-index:1;
+  }
+  .carta > *{ position:relative; z-index:2; }
+  .carta.ameaca{ background:linear-gradient(180deg,#fff3ec,#ffd9cb); }
+  .carta.tecnica{ background:linear-gradient(180deg,#fff8ea,#ffdfae); }
+  .carta.recuperacao{ background:linear-gradient(180deg,#f0fbf2,#c9efd2); }
+  .carta.objetivo{ background:linear-gradient(180deg,#fffce9,#ffe89a); }
+  .carta .faixa{
+    border-width:1.5px; border-radius:9px; box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
+    font-family:Impact,"Arial Black","Segoe UI",system-ui,sans-serif;
+    letter-spacing:.07em; font-size:14px; padding:4px 6px;
+  }
+  .carta .valor-carta{
+    width:36px; height:36px; font-size:19px; border-width:2px;
+    box-shadow:0 2px 0 rgba(14,26,56,.45), inset 0 1px 0 #fff;
+    font-family:Impact,"Arial Black","Segoe UI",system-ui,sans-serif;
+  }
+  .carta.ameaca .valor-carta{ background:#ffe9e2; color:#8c1d10; }
+  .carta.tecnica .valor-carta{ background:#fff0d6; color:#8a3d05; }
+  .carta.recuperacao .valor-carta{ background:#e2f7e7; color:#145c31; }
+  .carta.objetivo .valor-carta{ background:#fff3c4; color:#7a5203; }
+  .carta.chefe .valor-carta{ background:#120e33; color:#ffd94d; border-color:#e8a812; }
+  .carta .icone{
+    border:1.5px solid rgba(22,38,77,.65); border-radius:11px;
+    background:
+      radial-gradient(circle at 50% 38%, rgba(255,255,255,.85), rgba(255,255,255,0) 62%),
+      repeating-linear-gradient(45deg, rgba(22,38,77,.045) 0 7px, rgba(22,38,77,0) 7px 14px),
+      rgba(255,253,244,.72);
+    box-shadow:inset 0 2px 6px rgba(14,26,56,.12);
+    padding:3px;
+  }
+  .carta.chefe .icone{
+    background:
+      radial-gradient(circle at 50% 38%, rgba(255,217,77,.30), rgba(255,217,77,0) 62%),
+      repeating-linear-gradient(45deg, rgba(255,246,223,.06) 0 7px, rgba(255,246,223,0) 7px 14px),
+      rgba(18,14,51,.55);
+    border-color:#e8a812;
+  }
+  .carta .icone svg{ max-height:92px; filter:drop-shadow(0 3px 3px rgba(14,26,56,.20)); }
+  .carta .nome-carta{
+    font-family:Impact,"Arial Black","Segoe UI",system-ui,sans-serif;
+    letter-spacing:.03em; text-transform:uppercase; font-weight:400;
+  }
+  .carta .efeito{
+    background:rgba(255,253,244,.78); border:1px solid rgba(22,38,77,.35);
+    border-radius:9px; padding:3px 7px; width:100%;
+  }
+  .carta.chefe .efeito{ background:rgba(18,14,51,.62); border-color:rgba(232,168,18,.65); }
+  .carta.selecionada{
+    outline-width:3px;
+    box-shadow:0 6px 0 rgba(14,26,56,.45), 0 16px 24px rgba(217,85,10,.28), var(--brilho-interno);
+  }
+  /* verso da carta: aparece ao revelar a zona (virada) e no baralho */
+  .cartas.zona-nova .carta{ animation:carta-revela .5s cubic-bezier(.2,.8,.3,1.15) both; }
+  .cartas.zona-nova .carta:nth-child(2){ animation-delay:.07s; }
+  .cartas.zona-nova .carta:nth-child(3){ animation-delay:.14s; }
+  .cartas.zona-nova .carta:nth-child(4){ animation-delay:.21s; }
+  .cartas.zona-nova .carta::after{
+    content:""; position:absolute; inset:0; z-index:4; border-radius:inherit;
+    pointer-events:none; opacity:0;
+    background:
+      radial-gradient(circle at 50% 50%, transparent 0 17px, rgba(255,246,223,.9) 18px 20px, transparent 21px),
+      radial-gradient(circle at 50% 50%, transparent 0 30px, rgba(240,125,26,.95) 31px 34px, transparent 35px),
+      repeating-linear-gradient(45deg, rgba(255,246,223,.10) 0 8px, rgba(255,246,223,0) 8px 16px),
+      linear-gradient(180deg,#243a63,#0e1a38);
+    box-shadow:inset 0 0 0 5px var(--marinho), inset 0 0 0 7px var(--creme);
+    animation:verso-vira .5s ease both;
+  }
+  .cartas.zona-nova .carta:nth-child(2)::after{ animation-delay:.07s; }
+  .cartas.zona-nova .carta:nth-child(3)::after{ animation-delay:.14s; }
+  .cartas.zona-nova .carta:nth-child(4)::after{ animation-delay:.21s; }
+  @keyframes carta-revela{
+    from{ transform:translateY(14px) rotateY(72deg) scale(.96); opacity:.35; }
+    to{ transform:translateY(0) rotateY(0) scale(1); opacity:1; }
+  }
+  @keyframes verso-vira{
+    0%,42%{ opacity:1; } 58%,100%{ opacity:0; }
+  }
+  .chip.baralho{ align-items:center; }
+  .chip .simbolo svg.verso{ width:15px; height:20px; display:block; }
+  .etiqueta svg.mini-icone{ width:19px; height:19px; vertical-align:-5px; margin-right:2px; }
+
+  /* ----- fluidez: telas, HUD, modal, avisos ----- */
+  section.entrando{ animation:tela-entra .3s ease both; }
+  @keyframes tela-entra{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+  .ajuda-fundo{ animation:fundo-entra .22s ease both; }
+  .ajuda-caixa{ animation:caixa-entra .26s cubic-bezier(.2,.9,.3,1.12) both; }
+  @keyframes fundo-entra{ from{ opacity:0; } to{ opacity:1; } }
+  @keyframes caixa-entra{ from{ opacity:0; transform:translateY(14px) scale(.97); } to{ opacity:1; transform:none; } }
+  .mini-barra i,.conquistas-progresso i{ transition:width .45s ease; }
+  .chip{ box-shadow:var(--sombra-leve), var(--brilho-interno); }
+  .chip.pulso-dano{ animation:pulso-dano .5s ease; }
+  .chip.pulso-cura{ animation:pulso-cura .55s ease; }
+  .chip.pulso-ouro{ animation:pulso-ouro .55s ease; }
+  .chip.pulso-chakra{ animation:pulso-chakra .5s ease; }
+  @keyframes pulso-dano{
+    0%{ background:#ffd9d2; transform:translateX(0); }
+    25%{ transform:translateX(-3px); } 55%{ transform:translateX(3px); }
+    100%{ background:var(--creme); transform:none; }
+  }
+  @keyframes pulso-cura{ 0%{ background:#c9efd2; transform:scale(1.06); } 100%{ background:var(--creme); transform:none; } }
+  @keyframes pulso-ouro{ 0%{ background:#ffefb8; transform:scale(1.06); } 100%{ background:var(--creme); transform:none; } }
+  @keyframes pulso-chakra{ 0%{ background:#e2d9ff; transform:scale(1.05); } 100%{ background:var(--creme); transform:none; } }
+  .aviso-desbloqueio,.aviso-conquista{ animation:aviso-pop .45s cubic-bezier(.2,.9,.3,1.25) both; }
+  @keyframes aviso-pop{ from{ opacity:0; transform:scale(.92) translateY(6px); } to{ opacity:1; transform:none; } }
+  .conquista{ transition:transform .16s ease, box-shadow .16s ease; }
+  @media (hover:hover){ .conquista:hover{ transform:translateY(-1px); } }
+  .conquista .medalha svg{ width:35px; height:35px; display:block; }
+  .botao-trofeu svg{ width:25px; height:25px; vertical-align:-7px; }
+  .fase-btn{ box-shadow:var(--sombra), var(--brilho-interno); }
+  .etiqueta{ box-shadow:0 2px 0 rgba(14,26,56,.35); }
+  .info-acao,.log{ box-shadow:var(--sombra-leve); }
+  .cenario .sol{ transform-box:fill-box; transform-origin:center; animation:sol-respira 7s ease-in-out infinite; }
+  @keyframes sol-respira{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.045); } }
+  @media (max-width:699px) and (min-height:521px){
+    /* carta em retrato: arte a esquerda, nome e efeito a direita —
+       o painel de arte nunca e espremido pelos textos */
+    .carta{
+      grid-template-columns:54px minmax(0,1fr);
+      grid-template-rows:auto auto minmax(0,1fr) auto;
+      grid-template-areas:"cab cab" "arte nome" "arte efeito" "toque toque";
+      justify-items:stretch; text-align:left; gap:2px 8px; padding:6px;
+    }
+    .carta .carta-cabecalho{ grid-area:cab; }
+    .carta .icone{ grid-area:arte; min-height:54px; }
+    .carta .icone svg{ width:52px; height:52px; max-height:52px; }
+    .carta .nome-carta{ grid-area:nome; align-self:end; font-size:14.5px; line-height:1.12; }
+    .carta .efeito{ grid-area:efeito; align-self:start; font-size:11px; line-height:1.3; padding:2px 6px; }
+    .carta .toque{ display:none; } /* retrato: a linha de informacao ja orienta o toque */
+    .carta .faixa{ font-size:12.5px; }
+    .carta .valor-carta{ width:32px; height:32px; font-size:17px; }
+  }
+  @media (max-height:900px) and (max-width:699px) and (min-height:521px){
+    .tela-inicial{ grid-template-rows:auto auto minmax(0,1.4fr) minmax(0,1.04fr) minmax(0,.28fr) auto; }
+    .tela-inicial.tem-save{ grid-template-rows:auto auto auto minmax(0,1.16fr) minmax(0,1.02fr) auto; }
+  }
+  @media (min-width:700px) and (min-height:521px){
+    .carta .icone svg{ max-height:158px; }
+  }
+  @media (max-height:520px) and (min-width:480px){
+    .carta .icone svg{ max-height:clamp(36px,12vh,68px); }
+    .carta .faixa{ font-size:11.5px; }
+    .carta .valor-carta{ width:28px; height:28px; font-size:15px; }
+    .token-mini svg.token{ width:32px; height:32px; }
+  }
 </style>
 </head>
 <body>
@@ -4266,6 +4534,8 @@ var AudioJogo = (function(){
   var TRILHAS = {
     fase1: {
       tempoPasso: 60 / 112 / 2, /* colcheias a 112 bpm */
+      groove:'dia', swing:0.07,
+      pulso:[45,0,0,45,0,0,52,0, 43,0,0,43,0,0,50,0, 41,0,0,41,0,0,48,0, 43,0,0,43,0,0,50,0],
       melodia: [69,0,72,74, 76,0,74,72, 69,0,67,69, 72,0,0,0,
                 69,0,72,74, 79,0,76,74, 72,74,69,0, 67,0,0,0],
       baixo:   [45,0,0,0, 0,0,52,0, 43,0,0,0, 0,0,50,0,
@@ -4273,6 +4543,8 @@ var AudioJogo = (function(){
     },
     fase2: {
       tempoPasso: 60 / 92 / 2, /* colcheias a 92 bpm */
+      groove:'chuva', swing:0.04,
+      pulso:[45,0,0,0,0,0,52,0, 43,0,0,0,0,0,50,0, 41,0,0,0,0,0,48,0, 43,0,0,0,0,0,50,0],
       melodia: [57,0,60,62, 64,0,62,60, 57,0,55,57, 60,0,0,0,
                 57,0,60,62, 67,0,64,62, 60,62,57,0, 55,0,0,0],
       baixo:   [45,0,0,0, 0,0,52,0, 43,0,0,0, 0,0,50,0,
@@ -4280,6 +4552,8 @@ var AudioJogo = (function(){
     },
     fase3: {
       tempoPasso: 60 / 100 / 2, /* colcheias a 100 bpm */
+      groove:'porto', swing:0.05,
+      pulso:[38,0,0,38,0,45,0,0, 36,0,0,36,0,43,0,0, 34,0,0,34,0,41,0,0, 36,0,0,36,0,43,0,45],
       melodia: [62,0,66,69, 71,0,69,66, 62,0,64,66, 69,0,0,0,
                 62,0,66,69, 74,0,71,69, 66,69,62,0, 64,0,0,0],
       baixo:   [38,0,0,0, 0,0,45,0, 36,0,0,0, 0,0,43,0,
@@ -4287,6 +4561,8 @@ var AudioJogo = (function(){
     },
     fase4: {
       tempoPasso: 60 / 84 / 2, /* colcheias a 84 bpm, bem espaçado */
+      groove:'eco', swing:0,
+      pulso:[38,0,0,0,0,0,0,0, 36,0,0,0,0,0,0,0, 34,0,0,0,0,0,0,0, 36,0,0,0,0,0,43,0],
       melodia: [50,0,0,53, 0,0,57,0, 55,0,0,53, 50,0,0,0,
                 48,0,0,50, 0,0,53,0, 57,0,55,0, 53,0,0,0],
       baixo:   [38,0,0,0, 0,0,0,0, 36,0,0,0, 0,0,0,0,
@@ -4294,6 +4570,8 @@ var AudioJogo = (function(){
     },
     fase5: {
       tempoPasso: 60 / 76 / 2, /* colcheias a 76 bpm, noite tensa e espaçada */
+      groove:'noite', swing:0,
+      pulso:[33,0,0,0,0,0,0,0, 31,0,0,0,0,0,0,0, 29,0,0,0,0,0,0,0, 31,0,0,0,0,0,38,0],
       melodia: [57,0,0,0, 60,0,0,62, 0,0,60,0, 57,0,0,0,
                 55,0,0,57, 0,0,60,0, 62,0,60,0, 57,0,0,0],
       baixo:   [33,0,0,0, 0,0,0,0, 31,0,0,0, 0,0,0,0,
@@ -4301,6 +4579,8 @@ var AudioJogo = (function(){
     },
     fase6: {
       tempoPasso: 60 / 96 / 2, /* colcheias a 96 bpm, duelo tenso */
+      groove:'duelo', swing:0,
+      pulso:[33,33,0,33,33,0,31,0, 33,33,0,33,33,0,29,0, 33,33,0,33,36,0,33,0, 31,31,0,29,28,0,31,0],
       melodia: [57,0,57,0, 60,0,58,0, 57,0,0,55, 53,0,55,0,
                 57,0,57,0, 62,0,60,58, 57,0,55,53, 52,0,0,0],
       baixo:   [33,0,33,0, 0,0,31,0, 33,0,33,0, 0,0,29,0,
@@ -4329,7 +4609,18 @@ var AudioJogo = (function(){
       ctx = new AC();
       master = ctx.createGain();
       master.gain.value = 0.9;
-      master.connect(ctx.destination);
+      if(ctx.createDynamicsCompressor){
+        var compressor = ctx.createDynamicsCompressor();
+        compressor.threshold.value = -18;
+        compressor.knee.value = 18;
+        compressor.ratio.value = 4;
+        compressor.attack.value = 0.004;
+        compressor.release.value = 0.18;
+        master.connect(compressor);
+        compressor.connect(ctx.destination);
+      } else {
+        master.connect(ctx.destination);
+      }
       ganhoMusica = ctx.createGain();
       ganhoMusica.gain.value = 0.16;
       ganhoMusica.connect(master);
@@ -4431,8 +4722,74 @@ var AudioJogo = (function(){
     }
   }
 
+  /* ---------- camada rítmica (beats) ----------
+     Taiko grave nos tempos fortes, aro nos contratempos, chocalho
+     marcando as colcheias e baixo pulsando em síncope — o groove
+     muda de intensidade por fase sem trocar a melodia: dia aberto,
+     chuva contida, porto dançante, eco espaçado, noite em batimento
+     e duelo do chefe bem marcado. Volumes baixos e envelopes que
+     fecham em silêncio: loop sem clique e sem virar ruído. */
+  function taiko(quando, volume, freq){
+    tom(ganhoMusica, freq || 98, quando, 0.34, 'sine', volume, (freq || 98) / 2);
+    ruido(ganhoMusica, quando, 0.07, volume * 0.22, 700, 'lowpass');
+  }
+  function chocalho(quando, volume, duracao){
+    ruido(ganhoMusica, quando, duracao || 0.035, volume, 7200, 'highpass');
+  }
+  function aro(quando, volume){
+    ruido(ganhoMusica, quando, 0.06, volume, 1900, 'bandpass');
+    tom(ganhoMusica, 330, quando, 0.05, 'triangle', volume * 0.5, 240);
+  }
+  function batida(p, quando, trilha){
+    var passoTempo = trilha.tempoPasso;
+    if(trilha.groove === 'dia'){
+      if(p % 8 === 0) taiko(quando, 0.50, 110);
+      if(p % 8 === 4) taiko(quando, 0.36, 98);
+      if(p === 14 || p === 30) taiko(quando, 0.28, 92);
+      if(p % 8 === 2 || p % 8 === 6) aro(quando, 0.15);
+      chocalho(quando, p % 2 ? 0.026 : 0.044, p % 8 === 7 ? 0.09 : 0.035);
+    } else if(trilha.groove === 'chuva'){
+      if(p % 16 === 0) taiko(quando, 0.36, 92);
+      if(p % 16 === 10) taiko(quando, 0.20, 82);
+      if(p % 8 === 4) ruido(ganhoMusica, quando, 0.20, 0.09, 850, 'lowpass');
+      if(p % 2 === 0) chocalho(quando, 0.020);
+      if(p % 4 === 3) chocalho(quando, 0.030, 0.06);
+    } else if(trilha.groove === 'porto'){
+      if(p % 8 === 0) taiko(quando, 0.46, 104);
+      if(p % 8 === 3) taiko(quando, 0.25, 92);
+      if(p % 8 === 5) taiko(quando, 0.30, 98);
+      if(p % 8 === 2 || p % 8 === 6) aro(quando, 0.14);
+      chocalho(quando, p % 2 ? 0.024 : 0.040, p % 8 === 7 ? 0.08 : 0.035);
+    } else if(trilha.groove === 'eco'){
+      if(p % 16 === 0){
+        taiko(quando, 0.50, 82);
+        taiko(quando + passoTempo * 3, 0.16, 82);
+        taiko(quando + passoTempo * 6, 0.07, 82);
+      }
+      if(p % 8 === 4) ruido(ganhoMusica, quando, 0.30, 0.035, 1600, 'bandpass', 700);
+      if(p === 24) chocalho(quando, 0.045, 0.10);
+    } else if(trilha.groove === 'noite'){
+      if(p % 16 === 0){
+        taiko(quando, 0.42, 73);
+        taiko(quando + passoTempo * 0.45, 0.25, 73);
+      }
+      if(p % 16 === 8) taiko(quando, 0.19, 69);
+      if(p % 8 === 6) chocalho(quando, 0.018, 0.06);
+      if(p === 28) ruido(ganhoMusica, quando, 0.34, 0.05, 1100, 'bandpass', 500);
+    } else if(trilha.groove === 'duelo'){
+      if(p % 4 === 0) taiko(quando, 0.56, 92);
+      if(p % 4 === 2) taiko(quando, 0.40, 84);
+      if(p % 8 === 7) taiko(quando + passoTempo * 0.5, 0.26, 98);
+      if(p % 8 === 2 || p % 8 === 6) aro(quando, 0.19);
+      chocalho(quando, p % 2 ? 0.034 : 0.052);
+      if(p % 2 === 1) chocalho(quando + passoTempo * 0.5, 0.026);
+      if(p >= 28) taiko(quando, 0.30, 110 - (p - 28) * 9);
+    }
+  }
+
   function agendarPasso(p, quando){
     var trilha = TRILHAS[faseMusica] || TRILHAS.fase1;
+    if(trilha.swing && p % 2 === 1) quando += trilha.tempoPasso * trilha.swing;
     var nota = trilha.melodia[p % 32];
     if(nota && faseMusica === 'fase5'){
       /* shakuhachi sintetizada: senoide longa e soprosa, com ruído de ar */
@@ -4445,7 +4802,13 @@ var AudioJogo = (function(){
       tom(ganhoMusica, freqMidi(nota) * 2, quando, trilha.tempoPasso * 0.7, 'sine', 0.08);
     }
     var baixo = trilha.baixo[p % 32];
-    if(baixo) tom(ganhoMusica, freqMidi(baixo), quando, trilha.tempoPasso * 3.4, 'sine', 0.55);
+    if(baixo) tom(ganhoMusica, freqMidi(baixo), quando, trilha.tempoPasso * 3.4, 'sine', 0.42);
+    var pulso = trilha.pulso ? trilha.pulso[p % 32] : 0;
+    if(pulso){
+      var volPulso = trilha.groove === 'duelo' ? 0.34 : (trilha.groove === 'dia' || trilha.groove === 'porto') ? 0.26 : 0.20;
+      tom(ganhoMusica, freqMidi(pulso), quando, trilha.tempoPasso * 0.92, 'sine', volPulso);
+      tom(ganhoMusica, freqMidi(pulso) * 2, quando, trilha.tempoPasso * 0.4, 'triangle', volPulso * 0.22);
+    }
     /* Fase 3: sino do porto a cada 16 passos (fundamental + harmônico longo) */
     if(faseMusica === 'fase3' && p % 16 === 0){
       tom(ganhoMusica, 587, quando, 1.6, 'sine', 0.22);
@@ -4456,23 +4819,12 @@ var AudioJogo = (function(){
     if(faseMusica === 'fase4' && nota){
       tom(ganhoMusica, freqMidi(nota), quando + trilha.tempoPasso * 3, trilha.tempoPasso * 1.6, 'sine', 0.14);
     }
-    /* percussão leve: taiko nos tempos fortes, chocalho nos contratempos.
-       Na Fase 4 o tambor é espaçado: só a cada 16 passos. */
-    if(faseMusica === 'fase4'){
-      if(p % 16 === 0) tom(ganhoMusica, 82, quando, 0.4, 'sine', 0.55, 41);
-    } else if(faseMusica === 'fase5'){
-      /* taiko distante a cada 16 passos e um sino de templo raro */
-      if(p % 16 === 0) tom(ganhoMusica, 73, quando, 0.55, 'sine', 0.45, 37);
-      if(p === 24) tom(ganhoMusica, 523, quando, 1.8, 'sine', 0.10);
-    } else if(faseMusica === 'fase6'){
-      /* duelo: taiko marcando cada tempo forte e sino tenso no fim do ciclo */
-      if(p % 4 === 0) tom(ganhoMusica, 82, quando, 0.4, 'sine', 0.6, 41);
-      if(p % 8 === 6) ruido(ganhoMusica, quando, 0.08, 0.16, 2400, 'bandpass');
-      if(p === 28){ tom(ganhoMusica, 622, quando, 1.0, 'sine', 0.12); tom(ganhoMusica, 587, quando, 1.0, 'sine', 0.10); }
-    } else {
-      if(p % 8 === 0) tom(ganhoMusica, 110, quando, 0.22, 'sine', 0.5, 52);
-      if(p % 4 === 2) ruido(ganhoMusica, quando, 0.06, 0.10, 6000, 'highpass');
-      if(p % 8 === 4) ruido(ganhoMusica, quando, 0.09, 0.14, 1800, 'bandpass');
+    /* beats da fase + sinos próprios (porto, noite e duelo) */
+    batida(p, quando, trilha);
+    if(faseMusica === 'fase5' && p === 24) tom(ganhoMusica, 523, quando, 1.8, 'sine', 0.10);
+    if(faseMusica === 'fase6' && p === 28){
+      tom(ganhoMusica, 622, quando, 1.0, 'sine', 0.12);
+      tom(ganhoMusica, 587, quando, 1.0, 'sine', 0.10);
     }
   }
 
@@ -4663,7 +5015,7 @@ document.addEventListener('pointerdown', liberarAudio);
 document.addEventListener('keydown', liberarAudio);
 
 /* ---------- desenhos SVG inline ---------- */
-function iconeSVG(nome){
+function iconeSVG(nome, familia){
   var traco = 'stroke="#16264d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
   var desenhos = {
     espada: '<path d="M14 50 L44 12 L54 8 L50 20 L22 52 Z" fill="#cfd9e8" '+traco+'/><path d="M14 50 L10 56" '+traco+' fill="none"/><circle cx="9" cy="57" r="4" fill="#f26d12" '+traco+'/><path d="M18 42 L26 50" '+traco+'/>',
@@ -4696,42 +5048,181 @@ function iconeSVG(nome){
     porcelana: '<path d="M18 22 Q16 4 32 4 Q48 4 46 22 L44 30 Q32 24 20 30 Z" fill="#2b2b3a" '+traco+'/><ellipse cx="32" cy="36" rx="17" ry="22" fill="#fdf8ec" '+traco+'/><path d="M21 33 q5 -4 9 0 M34 33 q5 -4 9 0" fill="none" '+traco+'/><path d="M32 17 v8 M22 22 q4 4 9 3 M42 22 q-4 4 -9 3" fill="none" stroke="#d23b2a" stroke-width="3.5" stroke-linecap="round"/><path d="M26 50 q6 4 12 0 M32 41 v5" fill="none" stroke="#d23b2a" stroke-width="3.5" stroke-linecap="round"/><path d="M19 42 q3 6 8 7 M45 42 q-3 6 -8 7" fill="none" '+traco+'/>',
     selo: '<rect x="18" y="8" width="28" height="44" rx="4" fill="#fff6df" '+traco+'/><ellipse cx="18" cy="30" rx="5" ry="22" fill="#e8d9ae" '+traco+'/><ellipse cx="46" cy="30" rx="5" ry="22" fill="#e8d9ae" '+traco+'/><circle cx="32" cy="30" r="11" fill="none" stroke="#d23b2a" stroke-width="4"/><path d="M32 23 l2.2 4.6 5 .7 -3.6 3.5.9 5 -4.5 -2.4 -4.5 2.4.9 -5 -3.6 -3.5 5 -.7 Z" fill="#d23b2a" '+traco+'/><path d="M24 50 h16" stroke="#d23b2a" stroke-width="4" stroke-linecap="round"/>',
     lanterna: '<path d="M32 4 v8 M22 12 h20" fill="none" '+traco+'/><ellipse cx="32" cy="34" rx="16" ry="20" fill="#ff9a3c" '+traco+'/><path d="M22 20 Q18 34 22 48 M32 14 v40 M42 20 Q46 34 42 48" fill="none" stroke="#b3541e" stroke-width="3.5"/><path d="M24 54 h16 M32 54 v6" fill="none" '+traco+'/>',
+    trofeu: '<path d="M20 8 h24 v10 q0 14 -12 14 q-12 0 -12 -14 Z" fill="#f2c94c" '+traco+'/><path d="M20 12 H10 q0 12 12 13 M44 12 h10 q0 12 -12 13" fill="none" '+traco+'/><path d="M32 32 v8 M22 54 h20 M26 40 h12 l3 14 H23 Z" fill="#e8a812" '+traco+'/><path d="M32 13 l2.2 4.6 5 .7 -3.6 3.5.9 5 -4.5 -2.4 -4.5 2.4.9 -5 -3.6 -3.5 5 -.7 Z" fill="#fff6df" '+traco+'/>',
+    cadeado: '<rect x="16" y="28" width="32" height="26" rx="6" fill="#f2c94c" '+traco+'/><path d="M23 28 v-6 a9 9 0 0 1 18 0 v6" fill="none" '+traco+'/><circle cx="32" cy="39" r="4.5" fill="#16264d"/><path d="M32 42 v6" stroke="#16264d" stroke-width="4.5" stroke-linecap="round"/>',
     urso: '<circle cx="18" cy="16" r="8" fill="#6b4423" '+traco+'/><circle cx="46" cy="16" r="8" fill="#6b4423" '+traco+'/><ellipse cx="32" cy="34" rx="21" ry="22" fill="#8a5a2a" '+traco+'/><ellipse cx="32" cy="44" rx="11" ry="9" fill="#e8d9ae" '+traco+'/><circle cx="24" cy="30" r="3" fill="#16264d"/><circle cx="40" cy="30" r="3" fill="#16264d"/><path d="M28 42 h8 l-4 5 Z" fill="#16264d"/><path d="M32 47 v4 M24 54 q8 5 16 0" fill="none" '+traco+'/>'
 
   };
-  return '<svg viewBox="0 0 64 64" aria-hidden="true">' + (desenhos[nome] || desenhos.redemoinho) + '</svg>';
+  /* arte da carta sobre disco da família, com anel tracejado e sombra
+     no chão: mesmo traço e mesma cena para as quatro famílias */
+  var discos = { ameaca:['#ffd9d2','#d23b2a'], tecnica:['#ffe3c2','#d9550a'],
+    recuperacao:['#d6f2de','#1f8a4c'], objetivo:['#ffefb8','#b97e06'],
+    chefe:['#3a2a5e','#e8a812'] };
+  var disco = discos[familia] || ['#dff4ff','#2a7fbf'];
+  return '<svg viewBox="0 0 64 64" aria-hidden="true">'
+    + '<circle cx="32" cy="31" r="28.5" fill="' + disco[0] + '" stroke="#16264d" stroke-width="3"/>'
+    + '<circle cx="32" cy="31" r="23.5" fill="none" stroke="' + disco[1] + '" stroke-width="2" stroke-dasharray="3 5" opacity=".65"/>'
+    + '<ellipse cx="32" cy="54" rx="15" ry="3.4" fill="rgba(14,26,56,.16)"/>'
+    + '<g transform="translate(5 2.5) scale(.845)">' + (desenhos[nome] || desenhos.redemoinho) + '</g>'
+    + '</svg>';
 }
 
+/* Tokens de personagem: medalhões redondos com o MESMO enquadramento,
+   traço (contorno marinho), cel shading e proporção para os quatro —
+   muda só cabelo, roupa, expressão e o céu do fundo, sempre dentro da
+   identidade (céu, laranja, marinho, creme). Busto sem mãos nem itens
+   soltos; a máscara do Kaito é peça de porcelana pintada sobre o rosto
+   humano (cabelo, pescoço e alças visíveis), nunca cabeça de animal.
+   Usado no menu, no cabeçalho/HUD, no banner de partida salva e no
+   resultado — o mesmo token em todo o jogo. */
 function avatarSVG(genin){
-  var cabelo = '';
-  if(genin.estilo === 'rabo'){
-    cabelo = '<path d="M30 26 Q28 4 50 4 Q72 4 70 26 L66 14 Q50 6 34 14 Z" fill="'+genin.cabelo+'"/>'
-      + '<path d="M68 16 Q82 30 78 52 Q70 40 66 26 Z" fill="'+genin.cabelo+'"/>';
-  } else if(genin.estilo === 'espetado'){
-    cabelo = '<path d="M28 28 L24 8 L38 18 L42 2 L52 16 L62 4 L64 20 L74 12 L70 30 Q50 16 28 28 Z" fill="'+genin.cabelo+'"/>';
-  } else if(genin.estilo === 'mascara'){
-    cabelo = '<path d="M26 34 Q22 2 50 2 Q78 2 74 34 L72 58 L64 30 Q50 20 36 30 L28 58 Z" fill="'+genin.cabelo+'"/>'
-      + '<path d="M72 24 Q88 40 84 66 Q74 52 70 34 Z" fill="'+genin.cabelo+'"/>';
+  var T = 'stroke="#16264d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"';
+  var fundos = {
+    renji:  '<rect width="120" height="120" fill="#8fd3f7"/>'
+      + '<circle cx="94" cy="24" r="13" fill="#ffd94d" ' + T + '/>'
+      + '<g fill="#ffffff" opacity=".95"><ellipse cx="26" cy="26" rx="17" ry="7"/><ellipse cx="38" cy="21" rx="12" ry="6"/></g>',
+    daichi: '<rect width="120" height="120" fill="#ffd9a8"/>'
+      + '<circle cx="24" cy="30" r="15" fill="#f07d1a" ' + T + '/>'
+      + '<g fill="#fff6df" opacity=".9"><ellipse cx="92" cy="22" rx="16" ry="6.5"/><ellipse cx="102" cy="28" rx="11" ry="5"/></g>',
+    yuna:   '<rect width="120" height="120" fill="#cfc4f2"/>'
+      + '<circle cx="95" cy="25" r="12" fill="#fff6df" ' + T + '/>'
+      + '<g fill="#fff6df"><path d="M24 18 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z"/>'
+      + '<path d="M42 34 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6 Z"/></g>',
+    kaito:  '<rect width="120" height="120" fill="#232a5e"/>'
+      + '<circle cx="60" cy="52" r="40" fill="#f7efce"/>'
+      + '<circle cx="44" cy="36" r="6" fill="#e8dcb4"/><circle cx="78" cy="64" r="4.5" fill="#e8dcb4"/>'
+      + '<g fill="#fff6df"><path d="M18 20 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z"/>'
+      + '<path d="M102 44 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6 Z"/></g>'
+  };
+  var telhado = '<path d="M-4 120 L-4 104 L34 90 L72 104 L72 120 Z" fill="#2c4470"/>'
+    + '<path d="M-8 106 L34 88 L76 106 L66 111 L34 97 L2 111 Z" fill="#8a3b2a"/>'
+    + '<path d="M62 120 L62 108 L94 96 L124 108 L124 120 Z" fill="#243a63"/>'
+    + '<path d="M56 110 L94 93 L128 110 L118 115 L94 103 L66 115 Z" fill="#a34a30"/>';
+  var sombraPele = 'fill="rgba(160,90,40,.28)"';
+  var corpo = '', cabeca = '';
+
+  if(genin.id === 'renji'){
+    corpo = '<path d="M84 40 Q102 58 96 92 Q86 74 80 54 Z" fill="' + genin.cabelo + '" ' + T + '/>'
+      + '<circle cx="83" cy="42" r="5" fill="#f07d1a" ' + T + '/>'
+      + '<path d="M20 120 Q24 90 60 88 Q96 90 100 120 Z" fill="' + genin.roupa + '" ' + T + '/>'
+      + '<path d="M60 88 Q96 90 100 120 L74 120 Q72 100 60 88 Z" fill="rgba(14,26,56,.20)"/>'
+      + '<path d="M46 90 L60 108 L74 90 L66 88 L60 96 L54 88 Z" fill="#f07d1a" ' + T + '/>'
+      + '<path d="M34 94 L86 120 L72 120 L28 102 Z" fill="#8a5a2a" ' + T + '/>'
+      + '<rect x="52" y="74" width="16" height="16" fill="' + genin.pele + '"/>'
+      + '<path d="M52 74 h16 v7 q-8 5 -16 0 Z" ' + sombraPele + '/>';
+    cabeca = '<circle cx="36" cy="57" r="6.5" fill="' + genin.pele + '" ' + T + '/>'
+      + '<circle cx="84" cy="57" r="6.5" fill="' + genin.pele + '" ' + T + '/>'
+      + '<ellipse cx="60" cy="54" rx="24" ry="27" fill="' + genin.pele + '" ' + T + '/>'
+      + '<path d="M72 32 Q84 44 82 64 Q80 76 70 80 Q78 58 72 32 Z" ' + sombraPele + '/>'
+      + '<path d="M34 44 Q30 14 52 10 L48 20 L60 8 L62 19 L74 10 L73 21 L86 16 Q90 32 86 46 L78 34 L70 42 L62 33 L52 42 L44 34 L38 44 Z" fill="' + genin.cabelo + '" ' + T + '/>'
+      + '<rect x="35" y="36" width="50" height="12" rx="4" fill="#2c4470" ' + T + '/>'
+      + '<rect x="47" y="38" width="26" height="8" rx="2.5" fill="#cfd9e8" ' + T + '/>'
+      + '<path d="M60 39.6 l1.1 2.3 2.5.4 -1.8 1.8.4 2.5 -2.2 -1.2 -2.2 1.2.4 -2.5 -1.8 -1.8 2.5 -.4 Z" fill="#16264d"/>'
+      + '<path d="M42 54 L54 57 M78 54 L66 57" fill="none" ' + T + '/>'
+      + '<ellipse cx="49" cy="61" rx="3.4" ry="4.8" fill="#16264d"/><ellipse cx="71" cy="61" rx="3.4" ry="4.8" fill="#16264d"/>'
+      + '<circle cx="50.2" cy="59.4" r="1.3" fill="#fff"/><circle cx="72.2" cy="59.4" r="1.3" fill="#fff"/>'
+      + '<path d="M60 63 q2 3 0 5" fill="none" stroke="#b3541e" stroke-width="2.4" stroke-linecap="round"/>'
+      + '<path d="M49 71 Q60 79 71 71 Q68 79 60 79.5 Q52 79 49 71 Z" fill="#fffdf4" ' + T + '/>'
+      + '<path d="M49 71 Q60 76 71 71" fill="none" ' + T + '/>'
+      + '<circle cx="41" cy="68" r="4.4" fill="#f2a0a0" opacity=".65"/><circle cx="79" cy="68" r="4.4" fill="#f2a0a0" opacity=".65"/>';
+  } else if(genin.id === 'daichi'){
+    corpo = '<path d="M12 120 Q16 86 60 84 Q104 86 108 120 Z" fill="' + genin.roupa + '" ' + T + '/>'
+      + '<path d="M60 84 Q104 86 108 120 L80 120 Q78 96 60 84 Z" fill="rgba(14,26,56,.20)"/>'
+      + '<path d="M42 88 L60 112 L78 88 L70 85 L60 98 L50 85 Z" fill="#fff6df" ' + T + '/>'
+      + '<path d="M42 88 L34 120 M78 88 L86 120" fill="none" ' + T + '/>'
+      + '<rect x="50" y="72" width="20" height="17" fill="' + genin.pele + '"/>'
+      + '<path d="M50 72 h20 v7 q-10 6 -20 0 Z" ' + sombraPele + '/>';
+    cabeca = '<circle cx="34" cy="57" r="7" fill="' + genin.pele + '" ' + T + '/>'
+      + '<circle cx="86" cy="57" r="7" fill="' + genin.pele + '" ' + T + '/>'
+      + '<ellipse cx="60" cy="54" rx="26" ry="27" fill="' + genin.pele + '" ' + T + '/>'
+      + '<path d="M75 31 Q87 44 85 64 Q83 77 72 81 Q81 58 75 31 Z" ' + sombraPele + '/>'
+      + '<path d="M33 42 L28 16 L42 26 L44 6 L56 20 L64 4 L70 19 L84 9 L82 26 L92 20 L87 44 L78 33 L68 41 L58 32 L47 41 L39 33 Z" fill="' + genin.cabelo + '" ' + T + '/>'
+      + '<path d="M44 14 L52 26 M64 12 L68 25" fill="none" stroke="rgba(255,246,223,.45)" stroke-width="3" stroke-linecap="round"/>'
+      + '<rect x="34" y="35" width="52" height="12" rx="4" fill="#2c4470" ' + T + '/>'
+      + '<rect x="47" y="37" width="26" height="8" rx="2.5" fill="#cfd9e8" ' + T + '/>'
+      + '<path d="M60 38.6 l1.1 2.3 2.5.4 -1.8 1.8.4 2.5 -2.2 -1.2 -2.2 1.2.4 -2.5 -1.8 -1.8 2.5 -.4 Z" fill="#16264d"/>'
+      + '<path d="M41 53 L55 56 M79 53 L65 56" fill="none" stroke="#16264d" stroke-width="4.4" stroke-linecap="round"/>'
+      + '<ellipse cx="49" cy="61" rx="3.4" ry="4.4" fill="#16264d"/><ellipse cx="71" cy="61" rx="3.4" ry="4.4" fill="#16264d"/>'
+      + '<circle cx="50.2" cy="59.6" r="1.3" fill="#fff"/><circle cx="72.2" cy="59.6" r="1.3" fill="#fff"/>'
+      + '<path d="M60 63 q2.4 3.2 0 5.4" fill="none" stroke="#9c5a2a" stroke-width="2.4" stroke-linecap="round"/>'
+      + '<path d="M50 72 Q61 77 72 70" fill="none" ' + T + '/>'
+      + '<g transform="rotate(-14 42 69)"><rect x="35" y="65" width="15" height="8" rx="3" fill="#fff6df" ' + T + '/>'
+      + '<path d="M39 66 v6 M46 66 v6" stroke="#d9c9a3" stroke-width="2"/></g>'
+      + '<circle cx="79" cy="68" r="4.4" fill="#f2a0a0" opacity=".55"/>';
+  } else if(genin.id === 'yuna'){
+    corpo = '<path d="M32 34 Q24 78 30 108 L44 108 Q38 70 42 44 Z" fill="' + genin.cabelo + '" ' + T + '/>'
+      + '<path d="M88 34 Q96 78 90 108 L76 108 Q82 70 78 44 Z" fill="' + genin.cabelo + '" ' + T + '/>'
+      + '<path d="M22 120 Q26 90 60 88 Q94 90 98 120 Z" fill="' + genin.roupa + '" ' + T + '/>'
+      + '<path d="M60 88 Q94 90 98 120 L74 120 Q72 100 60 88 Z" fill="rgba(14,26,56,.22)"/>'
+      + '<path d="M44 90 Q60 102 76 90 L72 100 Q60 108 48 100 Z" fill="#fff6df" ' + T + '/>'
+      + '<path d="M60 101 l-9 -6 q-3 8 3 11 Z M60 101 l9 -6 q3 8 -3 11 Z" fill="#f07d1a" ' + T + '/>'
+      + '<circle cx="60" cy="102" r="3.6" fill="#d9550a" ' + T + '/>'
+      + '<rect x="52" y="74" width="16" height="16" fill="' + genin.pele + '"/>'
+      + '<path d="M52 74 h16 v7 q-8 5 -16 0 Z" ' + sombraPele + '/>';
+    cabeca = '<circle cx="36" cy="57" r="6.5" fill="' + genin.pele + '" ' + T + '/>'
+      + '<circle cx="84" cy="57" r="6.5" fill="' + genin.pele + '" ' + T + '/>'
+      + '<ellipse cx="60" cy="54" rx="23.5" ry="27" fill="' + genin.pele + '" ' + T + '/>'
+      + '<path d="M71 32 Q83 44 81 64 Q79 76 69 80 Q77 58 71 32 Z" ' + sombraPele + '/>'
+      + '<path d="M35 48 Q30 12 60 11 Q90 12 85 48 L82 66 L76 40 Q68 30 60 31 Q52 30 44 40 L38 66 Z" fill="' + genin.cabelo + '" ' + T + '/>'
+      + '<path d="M60 13 Q58 22 60 30 M44 18 Q40 28 42 38 M76 18 Q80 28 78 38" fill="none" stroke="rgba(160,110,20,.5)" stroke-width="2.6" stroke-linecap="round"/>'
+      + '<circle cx="84" cy="34" r="5" fill="#f07d1a" ' + T + '/>'
+      + '<rect x="36" y="33" width="48" height="11" rx="4" fill="#2c4470" ' + T + '/>'
+      + '<rect x="48" y="35" width="24" height="7.5" rx="2.5" fill="#cfd9e8" ' + T + '/>'
+      + '<path d="M60 36.2 l1 2.1 2.3.4 -1.7 1.6.4 2.3 -2 -1.1 -2 1.1.4 -2.3 -1.7 -1.6 2.3 -.4 Z" fill="#16264d"/>'
+      + '<path d="M43 53 Q49 50 55 53 M65 53 Q71 50 77 53" fill="none" stroke="#8a6a1e" stroke-width="2.8" stroke-linecap="round"/>'
+      + '<ellipse cx="49" cy="60" rx="3.6" ry="5" fill="#3a2a5e"/><ellipse cx="71" cy="60" rx="3.6" ry="5" fill="#3a2a5e"/>'
+      + '<circle cx="50.3" cy="58.2" r="1.4" fill="#fff"/><circle cx="72.3" cy="58.2" r="1.4" fill="#fff"/>'
+      + '<path d="M44 56 l-3 -2 M76 56 l3 -2" fill="none" ' + T + '/>'
+      + '<path d="M60 63 q1.8 2.8 0 4.6" fill="none" stroke="#c98a5a" stroke-width="2.2" stroke-linecap="round"/>'
+      + '<path d="M52 72 Q60 77 68 72" fill="none" ' + T + '/>'
+      + '<circle cx="41" cy="67" r="4.6" fill="#f2a0a0" opacity=".75"/><circle cx="79" cy="67" r="4.6" fill="#f2a0a0" opacity=".75"/>';
   } else {
-    cabelo = '<path d="M28 30 Q26 4 50 4 Q74 4 72 30 L70 44 L64 26 Q50 18 36 26 L30 44 Z" fill="'+genin.cabelo+'"/>'
-      + '<path d="M70 20 Q86 34 82 58 Q72 46 68 30 Z" fill="'+genin.cabelo+'"/>';
+    /* Kaito: cabelo humano longo, pescoço e alças; a máscara é a peça */
+    corpo = '<path d="M30 30 Q20 74 26 112 L42 112 Q36 72 40 42 Z" fill="' + genin.cabelo + '" ' + T + '/>'
+      + '<path d="M90 30 Q100 74 94 112 L78 112 Q84 72 80 42 Z" fill="' + genin.cabelo + '" ' + T + '/>'
+      + '<path d="M18 120 Q22 88 60 86 Q98 88 102 120 Z" fill="' + genin.roupa + '" ' + T + '/>'
+      + '<path d="M60 86 Q98 88 102 120 L76 120 Q74 98 60 86 Z" fill="rgba(5,10,36,.35)"/>'
+      + '<path d="M42 88 L60 110 L78 88 L70 85 L60 97 L50 85 Z" fill="#120e33" stroke="#e8a812" stroke-width="2.6" stroke-linejoin="round"/>'
+      + '<path d="M60 110 v10" stroke="#e8a812" stroke-width="2.6" stroke-linecap="round"/>'
+      + '<rect x="51" y="76" width="18" height="14" fill="' + genin.pele + '"/>'
+      + '<path d="M51 76 h18 v6 q-9 5 -18 0 Z" ' + sombraPele + '/>';
+    cabeca = '<path d="M33 46 Q28 8 60 8 Q92 8 87 46 L84 62 L78 34 Q60 24 42 34 L36 62 Z" fill="' + genin.cabelo + '" ' + T + '/>'
+      + '<path d="M46 14 Q42 24 44 32 M74 14 Q78 24 76 32" fill="none" stroke="rgba(255,246,223,.35)" stroke-width="2.6" stroke-linecap="round"/>'
+      + '<circle cx="36" cy="58" r="6.5" fill="' + genin.pele + '" ' + T + '/>'
+      + '<circle cx="84" cy="58" r="6.5" fill="' + genin.pele + '" ' + T + '/>'
+      + '<ellipse cx="60" cy="55" rx="23" ry="27" fill="' + genin.pele + '" ' + T + '/>'
+      + '<path d="M37 50 L30 46 M83 50 L90 46 M38 66 L31 70 M82 66 L89 70" fill="none" stroke="#8a3b2a" stroke-width="3" stroke-linecap="round"/>'
+      + '<ellipse cx="60" cy="56" rx="21.5" ry="28" fill="#fdf8ec" ' + T + '/>'
+      + '<path d="M72 34 Q81 48 79 68 Q77 79 68 83 Q76 60 72 34 Z" fill="rgba(160,140,110,.25)"/>'
+      + '<path d="M43 53 q6.5 -6 13 0 M64 53 q6.5 -6 13 0" fill="none" stroke="#141c42" stroke-width="4" stroke-linecap="round"/>'
+      + '<path d="M60 32 v10 M44 38 q5 5 12 4 M76 38 q-5 5 -12 4" fill="none" stroke="#d23b2a" stroke-width="3.6" stroke-linecap="round"/>'
+      + '<path d="M60 60 v7 M51 75 Q60 80 69 75" fill="none" stroke="#d23b2a" stroke-width="3.2" stroke-linecap="round"/>'
+      + '<path d="M43 65 q3 7 9 9 M77 65 q-3 7 -9 9" fill="none" stroke="#141c42" stroke-width="3" stroke-linecap="round"/>'
+      + '<path d="M76 40 l-4 6 5 3 -3 6" fill="none" stroke="rgba(22,38,77,.45)" stroke-width="1.8" stroke-linecap="round"/>';
   }
-  return '<svg viewBox="0 0 100 100" aria-hidden="true">'
-    + '<path d="M18 100 Q22 74 50 74 Q78 74 82 100 Z" fill="'+genin.roupa+'" stroke="#16264d" stroke-width="3.5"/>'
-    + '<path d="M42 76 L50 90 L58 76" fill="none" stroke="#fff6df" stroke-width="4"/>'
-    + '<ellipse cx="50" cy="44" rx="24" ry="26" fill="'+genin.pele+'" stroke="#16264d" stroke-width="3.5"/>'
-    + cabelo
-    + (genin.estilo === 'mascara'
-      ? '<ellipse cx="50" cy="46" rx="21" ry="27" fill="#fdf8ec" stroke="#16264d" stroke-width="3.5"/>'
-        + '<path d="M36 43 q6 -5 11 0 M53 43 q6 -5 11 0" fill="none" stroke="#16264d" stroke-width="3.5" stroke-linecap="round"/>'
-        + '<path d="M50 24 v9 M35 30 q5 5 11 4 M65 30 q-5 5 -11 4" fill="none" stroke="#d23b2a" stroke-width="3.5" stroke-linecap="round"/>'
-        + '<path d="M43 63 Q50 67 57 63 M50 50 v6" fill="none" stroke="#d23b2a" stroke-width="3" stroke-linecap="round"/>'
-      : '<rect x="26" y="30" width="48" height="11" rx="3" fill="#2c4470" stroke="#16264d" stroke-width="3"/>'
-        + '<rect x="40" y="31.5" width="20" height="8" rx="2" fill="#cfd9e8" stroke="#16264d" stroke-width="2"/>'
-        + '<path d="M50 32.8 l1 2.1 2.3.3 -1.7 1.6.4 2.3 -2 -1.1 -2 1.1.4 -2.3 -1.7 -1.6 2.3 -.3 Z" fill="#16264d"/>'
-        + '<circle cx="41" cy="52" r="3" fill="#16264d"/><circle cx="59" cy="52" r="3" fill="#16264d"/>'
-        + '<path d="M43 63 Q50 68 57 63" fill="none" stroke="#16264d" stroke-width="3" stroke-linecap="round"/>'
-        + '<circle cx="34" cy="59" r="4" fill="#f2a0a0" opacity=".7"/><circle cx="66" cy="59" r="4" fill="#f2a0a0" opacity=".7"/>')
+
+  return '<svg class="token" viewBox="0 0 120 120" aria-hidden="true">'
+    + '<defs><clipPath id="token-recorte-' + genin.id + '"><circle cx="60" cy="60" r="53"/></clipPath></defs>'
+    + '<circle cx="60" cy="60" r="57" fill="#fff6df" stroke="#16264d" stroke-width="3.4"/>'
+    + '<g clip-path="url(#token-recorte-' + genin.id + ')">'
+    + (fundos[genin.id] || fundos.renji) + telhado + corpo + cabeca
+    + '</g>'
+    + '<circle cx="60" cy="60" r="53" fill="none" stroke="#16264d" stroke-width="2.6"/>'
+    + '<circle cx="60" cy="60" r="49.5" fill="none" stroke="rgba(255,246,223,.85)" stroke-width="1.6" stroke-dasharray="3 5"/>'
+    + '</svg>';
+}
+
+/* Verso da carta: mesmo marinho/creme/laranja do jogo, redemoinho
+   e estrela — usado no contador do baralho e na virada da zona. */
+function versoSVG(){
+  return '<svg class="verso" viewBox="0 0 48 64" aria-hidden="true">'
+    + '<rect x="2.5" y="2.5" width="43" height="59" rx="7" fill="#16264d" stroke="#0e1a38" stroke-width="2.5"/>'
+    + '<rect x="7" y="7" width="34" height="50" rx="5" fill="none" stroke="#fff6df" stroke-width="1.8" stroke-dasharray="3.5 3.5"/>'
+    + '<circle cx="24" cy="32" r="13" fill="none" stroke="#f07d1a" stroke-width="3"/>'
+    + '<circle cx="24" cy="32" r="8" fill="none" stroke="#fff6df" stroke-width="2.2"/>'
+    + '<path d="M24 26.5 l1.7 3.5 3.8.5 -2.8 2.7.7 3.8 -3.4 -1.8 -3.4 1.8.7 -3.8 -2.8 -2.7 3.8 -.5 Z" fill="#ffd94d" stroke="#16264d" stroke-width="1.2" stroke-linejoin="round"/>'
+    + '<circle cx="13" cy="14" r="1.8" fill="#ffd94d"/><circle cx="35" cy="14" r="1.8" fill="#ffd94d"/>'
+    + '<circle cx="13" cy="50" r="1.8" fill="#ffd94d"/><circle cx="35" cy="50" r="1.8" fill="#ffd94d"/>'
     + '</svg>';
 }
 
@@ -4965,6 +5456,7 @@ function alternarClasse(nome, ativa){
   var classes = (' ' + (corpo.className || '') + ' ').replace(' ' + nome + ' ', ' ');
   corpo.className = (classes + (ativa ? nome : '')).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
 }
+var ultimoRender = { tela:null, zona:'', vida:null, chakra:null, objetivo:null, det:null };
 function render(){
   alternarClasse('fase2', faseAtualId() === 'fase2');
   alternarClasse('fase3', faseAtualId() === 'fase3');
@@ -4976,6 +5468,32 @@ function render(){
   else if(ui.tela === 'jogo') app.innerHTML = telaJogo();
   else app.innerHTML = telaResultado();
   if(ui.ajudaAberta) app.innerHTML += telaAjuda();
+  try{
+    var secao = app.querySelector ? app.querySelector('section') : null;
+    if(secao && ultimoRender.tela !== ui.tela && secao.classList) secao.classList.add('entrando');
+    var zonaSig = '', vida = null, chakra = null, objetivo = null, det = null;
+    if(ui.tela === 'jogo' && ui.estado){
+      zonaSig = ui.estado.missaoId + ':' + ui.estado.stats.zonas; /* virada so ao revelar zona nova */
+      vida = ui.estado.vitalidade; chakra = ui.estado.chakra;
+      objetivo = ui.estado.objetivo; det = ui.estado.determinacao;
+      if(zonaSig !== ultimoRender.zona){
+        var cartasEl = app.querySelector('.cartas');
+        if(cartasEl && cartasEl.classList) cartasEl.classList.add('zona-nova');
+      }
+      if(ultimoRender.tela === 'jogo'){
+        var pulso = function(seletor, classe){
+          var el = app.querySelector(seletor);
+          if(el && el.classList) el.classList.add(classe);
+        };
+        if(ultimoRender.vida !== null && vida < ultimoRender.vida) pulso('.chip.vida', 'pulso-dano');
+        if(ultimoRender.vida !== null && vida > ultimoRender.vida) pulso('.chip.vida', 'pulso-cura');
+        if(ultimoRender.objetivo !== null && objetivo > ultimoRender.objetivo) pulso('.chip.objetivo', 'pulso-ouro');
+        if(ultimoRender.chakra !== null && chakra !== ultimoRender.chakra) pulso('.chip.chakra', 'pulso-chakra');
+        if(ultimoRender.det !== null && det > ultimoRender.det) pulso('.chip.det', 'pulso-ouro');
+      }
+    }
+    ultimoRender = { tela:ui.tela, zona:zonaSig, vida:vida, chakra:chakra, objetivo:objetivo, det:det };
+  }catch(e){ /* animação nunca derruba o jogo */ }
   ajustarTextos();
 }
 
@@ -5056,9 +5574,12 @@ function ajustarElemento(el){
     /* 2) arte encolhe antes do texto (transbordo vertical) */
     if(arte && el.scrollHeight > el.clientHeight + 1){
       var larguraArte = arte.getBoundingClientRect ? arte.getBoundingClientRect().width : 0;
-      if(larguraArte > 16){
-        arte.style.width = Math.max(14, Math.floor(larguraArte * 0.82)) + 'px';
-        arte.style.maxHeight = '34%';
+      var ehToken = !!(arte.classList && arte.classList.contains('token'));
+      var paisagemBaixo = window.innerHeight <= 520 && window.innerWidth >= 480;
+      var pisoArte = ehToken ? (paisagemBaixo ? 34 : 10000) : 14;
+      if(larguraArte > pisoArte + 2){
+        arte.style.width = Math.max(pisoArte, Math.floor(larguraArte * 0.88)) + 'px';
+        if(!ehToken) arte.style.maxHeight = '34%';
         continue;
       }
     }
@@ -5150,6 +5671,7 @@ function telaInicial(){
     var salvo = ui.estado;
     var missaoSalva = fasePorId(salvo.missaoId);
     bannerSave = '<div class="save-banner" role="group" aria-label="' + esc(t('save.aria')) + '">'
+      + '<span class="token-mini" aria-hidden="true">' + avatarSVG(GENINS[salvo.geninId]) + '</span>'
       + '<span class="save-texto">'
       +   '<span class="save-titulo">' + esc(t('save.titulo', { nome:GENINS[salvo.geninId].nome })) + '</span>'
       +   '<span class="save-detalhe">' + esc(t('save.detalhe', { n:missaoSalva.numero,
@@ -5221,7 +5743,7 @@ function telaInicial(){
     +     '<button type="button" class="botao-ajuda-menu" data-acao="ajuda" aria-label="' + esc(t('menu.ajudaAria')) + '">' + esc(t('menu.ajuda')) + '</button>'
     +     '<button type="button" class="botao-trofeu" data-acao="conquistas" aria-label="'
     +       esc(t('menu.conquistasAria', { o:totalConquistasObtidas(ui.progresso), t:CONQUISTAS.length }))
-    +       '"><span aria-hidden="true">🏆</span> '
+    +       '"><span aria-hidden="true">' + iconeSVG('trofeu', 'objetivo') + '</span> '
     +       '<span class="trofeu-contador">' + totalConquistasObtidas(ui.progresso) + '/' + CONQUISTAS.length + '</span></button>'
     +     assinaturaSVG()
     +   '</div>'
@@ -5259,7 +5781,7 @@ function telaConquistas(){
       var tem = Object.prototype.hasOwnProperty.call(obtidas, c.id);
       var data = tem ? formatarDataConquista(obtidas[c.id]) : '';
       return '<div class="conquista ' + (tem ? 'obtida' : 'bloqueada') + '">'
-        + '<span class="medalha" aria-hidden="true">' + (tem ? '🏆' : '🔒') + '</span>'
+        + '<span class="medalha" aria-hidden="true">' + iconeSVG(tem ? 'trofeu' : 'cadeado', tem ? 'objetivo' : null) + '</span>'
         + '<span class="conquista-texto">'
         +   '<span class="conquista-nome">' + esc(conquistaTexto(c, 'nome')) + '</span>'
         +   '<span class="conquista-desc">' + esc(conquistaTexto(c, 'descricao')) + '</span>'
@@ -5295,14 +5817,14 @@ function telaJogo(){
     + chip('chakra','◆',t('hud.chakra'), e.chakra + '/' + e.chakraMax, 100 * e.chakra / e.chakraMax)
     + chip('det','✪',t('hud.determinacao'), e.determinacao + '/' + e.determinacaoMax, null, t('hud.determ'))
     + chip('objetivo','★',t('hud.objetivo'), e.objetivo + '/' + e.objetivoMax)
-    + chip('baralho','▤',t('hud.baralho'), e.baralho.length)
+    + chip('baralho', versoSVG(), t('hud.baralho'), e.baralho.length)
     + chip('zona','◎',t('hud.zona'), e.enfrentadasNaZona + '/' + e.metaNaZona)
     + '</div>';
 
   var etiquetas = '';
   if(e.tecnicaEquipada){
     var custoEtiqueta = custoUsoTecnica(e, e.tecnicaEquipada.valor);
-    etiquetas += '<span class="etiqueta">' + esc(t('etiqueta.tecnica', { carta:nomeCarta(e.tecnicaEquipada), v:e.tecnicaEquipada.valor, c:custoEtiqueta.total }))
+    etiquetas += '<span class="etiqueta"><span class="mini-icone-wrap">' + iconeSVG(e.tecnicaEquipada.icone, 'tecnica').replace('<svg ', '<svg class="mini-icone" ') + '</span>' + esc(t('etiqueta.tecnica', { carta:nomeCarta(e.tecnicaEquipada), v:e.tecnicaEquipada.valor, c:custoEtiqueta.total }))
       + (custoEtiqueta.desconto ? esc(t('etiqueta.renjiDesconto')) : '') + '</span>';
   } else {
     etiquetas += '<span class="etiqueta">' + esc(t('etiqueta.semTecnica')) + '</span>';
@@ -5354,7 +5876,7 @@ function telaJogo(){
     return '<button type="button" class="carta ' + carta.familia + (chefe ? ' chefe' : '') + (sel ? ' selecionada' : '') + '" data-acao="carta" data-carta="' + carta.id + '" aria-pressed="' + !!sel + '" aria-label="' + esc((chefe ? t('carta.chefe') : familiaRotulo(carta.familia)) + ' ' + (carta.familia === 'objetivo' ? '' : carta.valor + ' ') + nomeCarta(carta) + '. ' + efeitoCarta(e, carta)) + '">'
       + '<span class="carta-cabecalho"><span class="faixa"><span aria-hidden="true">' + (chefe ? '👑' : f.simbolo) + '</span> ' + esc(chefe ? t('carta.chefe') : familiaRotulo(carta.familia)) + '</span>'
       + '<span class="valor-carta" aria-hidden="true">' + (carta.familia === 'objetivo' ? '★' : carta.valor) + '</span></span>'
-      + '<span class="icone">' + iconeSVG(carta.icone) + '</span>'
+      + '<span class="icone">' + iconeSVG(carta.icone, chefe ? 'chefe' : carta.familia) + '</span>'
       + '<span class="nome-carta">' + esc(nomeCarta(carta)) + '</span>'
       + '<span class="efeito">' + esc(efeitoCarta(e, carta)) + '</span>'
       + '<span class="toque">' + esc(t(sel ? 'carta.selecionada' : 'carta.toque')) + '</span>'
@@ -5504,6 +6026,7 @@ function telaJogo(){
 
   return '<section class="tela-jogo">'
     + '<div class="cabecalho">'
+    +   '<span class="token-mini" aria-hidden="true">' + avatarSVG(genin) + '</span>'
     +   '<h1 class="titulo-mini display">NINDO!<span class="jornada"> ' + esc(t('titulo.jornada')) + '</span></h1>'
     +   '<span class="missao">' + esc(t('cabecalho.missao', { nome:genin.nome, n:missao.numero, fase:faseTexto(missao, 'nomeCurto') })) + '</span>'
     +   '<span class="espaco"></span>'
@@ -5546,7 +6069,8 @@ function telaResultado(){
   }).join('');
   return '<section class="tela-resultado">'
     + '<div class="painel resultado-painel">'
-    +   '<div class="icone-fim">' + iconeSVG(icone) + '</div>'
+    +   '<div class="icone-fim"><span class="token-resultado">' + avatarSVG(genin) + '</span>'
+    +     '<span class="selo-fase" aria-hidden="true">' + iconeSVG(icone) + '</span></div>'
     +   '<h1 class="resultado-titulo display ' + r.tipo + '">' + esc(titulo) + '</h1>'
     +   avisos
     +   '<p class="resultado-texto">' + esc(texto) + '</p>'
